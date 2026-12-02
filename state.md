@@ -1,8 +1,8 @@
 # Compair project state and handover
 
-**Phase** · Specification review. An earlier implementation-plan draft exists. No implementation ticket has started.
+**Phase** · Implementation. C01 has been built and verified locally.
 
-**Next action** · The product owner reviews [the specifications](specs/overview.md) and [open questions](specs/open-questions.md). After approval, reconcile the existing plan with the approved specs before implementation.
+**Next action** · C02 is next. Use the verified starter fixture and the agreed data contract when beginning data delivery.
 
 ## Context for a fresh session
 
@@ -14,7 +14,16 @@
 
 **Confirmed additions** · Use the starter data, include shareable comparisons, rank finished then running then crashed by peak validation accuracy within each group, and label incomplete-run leaders provisional. Deploy on Vercel and use Recharts.
 
-**Proposed** · Vite, static JSON delivery, and ordered URL query parameters for the pair. Extra rankings and filters are optional.
+**C01 stack** · Vite, JavaScript, React Router in history mode, Primer Octicons, and plain CSS. Static JSON delivery and ordered URL query parameters for the pair remain proposed. Extra rankings and filters are optional.
+
+## Local development
+
+Use Node.js 24.x. C01 was verified with Node.js 24.13.0 and npm 11.6.2.
+
+- `npm ci` installs the locked dependencies.
+- `npm run dev` starts Vite.
+- `npm run build` creates the production build in `dist/`.
+- `npm run preview` serves the production build locally.
 
 **Source repository:** [AYushgupta4387/Compair](https://github.com/AYushgupta4387/Compair), branch `main`. Design, plan, and tracker changes are local as of this handover. **Deployment:** Vercel selected. Deployment pending.
 
@@ -26,7 +35,7 @@
 
 | ID | Status | Dependency or next step | Verification evidence |
 | --- | --- | --- | --- |
-| C01 | Not started | Begin when implementation is requested | Pending |
+| C01 | Verified locally | C02 is next | Clean install, dev startup, production build, and Chromium navigation checks at 1280, 768, and 375 px |
 | C02 | Not started | C01. Supplied fixture verified | Pending |
 | C03 | Not started | C01 and C02 | Pending |
 | C04 | Not started | C01–C03 for integration | Pending |
@@ -36,5 +45,6 @@
 
 Update the row when work begins, blocks, enters review, or passes verification. Record the date, ticket, changed files or commit, commands or manual checks with outcomes, independent review findings, and the next concrete action. A blocked entry should name the missing dependency or decision. Link durable evidence from the row when available.
 
-- **Planning handoff:** Requirements, design, ticket sequence, data contract, and acceptance criteria are documented. Implementation and release checks are pending.
+- **C01 · 2026-12-02.** Added the Vite app, responsive shared shell, and both route views. The shell exposes `selectedRunIds`, `toggleRun(id)`, and `selectionLimitReached` through the route outlet. The Home table will consume them in C03. Verified direct local loads, active link semantics, keyboard focus, browser Back/Forward, empty-state recovery, and no horizontal overflow at the three design widths. The Vercel rewrite is part of release work.
+- **C01 independent review.** No functional defects found in the shell, routes, responsive styles, or selection logic. The runtime and commands requested by the reviewer are recorded above.
 - **Release handoff:** Fill in the public app URL, source revision, verified demo pair, live-change example, and any remaining defects after C05.

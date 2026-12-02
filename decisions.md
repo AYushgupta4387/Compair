@@ -8,6 +8,7 @@
 - **Ranking.** Show finished, running, then crashed runs, ranked within each group by peak validation accuracy. Label leaders based on incomplete results provisional.
 - **Shareable comparisons.** Include direct links that restore both selected runs in order.
 - **Tools.** Use Recharts for the chart and Vercel for deployment.
+- **React scaffold.** Use Vite, JavaScript, React Router, and Primer Octicons. History URLs support direct comparison links.
 - **Development workflow.** Define and review the specs first, implement one vertical slice at a time, and independently verify each ticket against its acceptance criteria.
 
 Update this file when a decision is made or changed. Keep each entry to the choice, its reason, and any material trade-off or scope cut.
