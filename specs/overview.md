@@ -6,7 +6,7 @@ Compair is a read-only React dashboard for Problem 4, **Find the best training r
 
 Home makes all 400 supplied runs browsable. Comparison shows any two distinct runs chosen from Home. Both screens share a sidebar with Home and Comparison. The interface is compact and dark. Success means a reviewer can start from the deployed Home page and explain a choice using observed validation results, duration, curves, and settings.
 
-The build includes a default ranking, one validation accuracy chart, and shareable comparison URLs. Extra rankings and status filtering are follow-ups. Editing runs, authentication, exports, additional datasets, and comparisons of three or more runs are outside this build.
+The build includes a default ranking, interactive column sorting, status and model filters, one validation accuracy chart, and shareable comparison URLs. Editing runs, authentication, exports, additional datasets, and comparisons of three or more runs are outside this build.
 
 ## Reading guide
 

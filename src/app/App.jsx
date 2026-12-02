@@ -1,8 +1,9 @@
 import { ArrowSwitchIcon, HomeIcon } from "@primer/octicons-react";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { NavLink, Navigate, Outlet, Route, Routes } from "react-router";
 import Comparison from "../features/comparison/Comparison.jsx";
 import Home from "../features/home/Home.jsx";
+import { comparisonPath } from "../experiments/comparison-url.js";
 
 function AppShell() {
   const [selection, setSelection] = useState({
@@ -32,6 +33,22 @@ function AppShell() {
     });
   }
 
+  function dismissSelectionLimit() {
+    setSelection((current) => ({ ...current, selectionLimitReached: false }));
+  }
+
+  const restorePair = useCallback((leftId, rightId) => {
+    setSelection((current) => {
+      if (current.selectedRunIds[0] === leftId && current.selectedRunIds[1] === rightId) {
+        return current;
+      }
+      return { selectedRunIds: [leftId, rightId], selectionLimitReached: false };
+    });
+  }, []);
+  const comparisonDestination = selection.selectedRunIds.length === 2
+    ? comparisonPath(selection.selectedRunIds)
+    : "/comparison";
+
   return (
     <div className="app-shell">
       <header className="sidebar">
@@ -43,7 +60,7 @@ function AppShell() {
             Home
           </NavLink>
 
-          <NavLink to="/comparison">
+          <NavLink to={comparisonDestination}>
             <ArrowSwitchIcon size={16} />
             Comparison
           </NavLink>
@@ -51,7 +68,7 @@ function AppShell() {
       </header>
 
       <main className="main-content">
-        <Outlet context={{ ...selection, toggleRun }} />
+        <Outlet context={{ ...selection, toggleRun, dismissSelectionLimit, restorePair }} />
       </main>
     </div>
   );

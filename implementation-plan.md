@@ -6,6 +6,8 @@
 
 ## Scope and build order
 
+The [Express migration](#express-migration-proposed) is ready for review. If approved, complete C06 and C07 before C04 so Comparison can use the API from the start. Verify the production API and frontend together in C05.
+
 | Ticket | Deliverable                                              | Depends on    | Budget |
 | ------ | -------------------------------------------------------- | ------------- | ------ |
 | C01    | Scaffold the React project and shared navigation         | None          | 15 min |
@@ -18,7 +20,7 @@ C03 and C04 are the two user-facing feature slices. Each owns the complete front
 
 **Proposed defaults for the build:** Vite with React and JavaScript, a client-side router with history URLs, and plain CSS with shared theme tokens. Use the starter experiment fixture as static data and hold the selected IDs in React state above both routes. The pair survives route changes. Comparison carries the ordered IDs in its URL and restores a valid pair on direct visits and refresh. Show all runs by default. List finished runs first, then running, then crashed. Within each status group, sort by descending peak validation accuracy, put missing values last, and break ties by run ID. See [requirements](specs/requirements.md) for the draft status of these choices.
 
-The three-hour path covers one ranking and one chart. Shareable comparison URLs are in scope. Final-loss ranking and status filtering are optional follow-ups. The release requires the public deployment, GitHub source, and root `decisions.md`.
+The build covers the default ranking, interactive column sorting, status and model filters, one chart, and shareable comparison URLs. The release requires the public deployment, GitHub source, and root `decisions.md`.
 
 ## Project structure and public interfaces
 
@@ -119,3 +121,27 @@ Run the production build and give a fresh reviewer the local or deployed link an
 - Both URLs load directly. A valid shared Comparison URL restores the pair on refresh and direct visits. Missing, duplicate, and unknown IDs show a usable recovery state.
 - Verify the two-finished-run case, an incomplete run, one failed curve, a failed list request with retry, and keyboard navigation at desktop and narrow widths. Record verification evidence and defects in [state.md](state.md).
 - The public GitHub source contains the same revision used for the demo, with root `decisions.md`. Record the deployed URL, commit, demo pair, and a small live-change example in [state.md](state.md).
+
+## Express migration (proposed)
+
+### C06 Build the read-only Express API
+
+**Type:** Backend. **Depends on:** C02 for fixture validation and response shapes. **Next:** C07.
+
+1. Add an Express entry point in `server/` and a root `npm run dev:api` command. Use `server/data/experiments.json` as the default fixture and retain `COMPAIR_EXPERIMENTS_FILE` for local overrides. The JSON snapshot is the sole data store for this migration.
+2. Put fixture loading, validation, and run ID lookup in `server/models/`. Load the fixture once per server instance. Reuse the existing generator’s validation and mapping logic where applicable.
+3. Put response shaping and the existing default ranking in `server/services/`. Wire `GET /api/runs` and `GET /api/runs/:id/metrics` in `server/routes/`. Controllers send JSON responses and a JSON `404` for unknown IDs.
+
+**Acceptance:** The list returns all 400 unique runs in the existing default order, with summaries only. A curve returns ascending points and preserves original values, nulls, and partial series. An empty curve returns `200` and `[]`. Missing or invalid fixture data produces a clear server diagnostic. Review the HTTP responses against the fixture, including a finished run, a partial run, and an unknown ID.
+
+### C07 Switch React to the API and remove static generation
+
+**Type:** Frontend integration. **Depends on:** C06. **Next:** C04.
+
+1. Move browser fetch and response validation to `src/api/runs.js`. Use a Vite proxy for local `/api` requests and route `/api/*` to Express in production before the SPA fallback.
+2. Update Home to consume the ranked API response. Keep interactive filters, sorting, selection, and retry in React. Provide the metrics fetch for C04 so Comparison can load each curve independently.
+3. After the cutover works, remove `src/experiments/`, the generator under `scripts/`, the generation command and build hooks, and the generated `public/data/` output. Update the architecture, API, storage, and local setup docs to match.
+
+**Acceptance:** Verify Home renders all 400 runs and still supports filtering, sorting, selecting two runs, and retrying a failed API request. Confirm `npm run build` succeeds without the server or fixture, and browser data requests go through `/api`. Record the review and test results in [state.md](state.md).
+
+For C05, verify the fixture is included in the server deployment and both API paths return JSON through the production URL. Public release still depends on an approved fixture source.

@@ -34,9 +34,12 @@ The core demo starts on Home with the full dataset and ends on Comparison with e
 - Load summaries separately from curves. Request curves for the selected pair only, and keep results available during a curve failure. This supports the supplied dataset without numeric latency or scale targets.
 - Use read-only public demo data permitted for publication. The app requires no accounts or personal data. Offline operation is outside scope. See [constraints](constraints.md) for deployment and privacy.
 
-## P1 and P2 · Deferred
+## Home sorting and filtering
 
-- **P1** · Consider final-validation-loss ranking and status filtering once P0 is verified.
+Filter by status and model, separately or together. Sort by run name, peak validation accuracy, final validation loss, or training duration. A manual sort applies across the visible rows. Unavailable metrics sort last in either direction. Show the filtered count and a no-match state. **Reset view** clears filters and restores the status-first default ranking. Selection persists when filtering hides a selected row.
+
+## Deferred
+
 - **P2** · Additional datasets, authentication, exports, editing runs, and comparisons of three or more are outside this build.
 
 ## Interview delivery
