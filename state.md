@@ -1,8 +1,8 @@
 # Compair project state and handover
 
-**Phase** · Implementation. C01 through C04 have been verified locally.
+**Phase** · Implementation. C01–C04 and C06 have been verified locally. C07 has an open finding from independent review.
 
-**Next action** · C05 follows on the static-data path. If the Express cutover proceeds, complete C07 before C05.
+**Next action** · Resolve the C07 API input validation finding and rerun its tests. C05 still requires permission to serve the fixture, an Express HTTPS origin, and deployment access.
 
 ## Context for a fresh session
 
@@ -14,17 +14,19 @@
 
 **Confirmed additions** · Use the starter data, include shareable comparisons, rank finished then running then crashed by peak validation accuracy within each group, and label incomplete-run leaders provisional. Deploy on Vercel and use Recharts.
 
-**Local stack** · Vite, JavaScript, React Router in history mode, Primer Octicons, TanStack Table, Recharts, Axios, plain CSS, and generated static JSON. Comparison URLs encode Run A and Run B as the `a` and `b` parameters.
+**Local stack** · Vite, JavaScript, React Router in history mode, Primer Octicons, TanStack Table, Recharts, Axios, plain CSS, and Express backed by a JSON fixture. Comparison URLs encode Run A and Run B as the `a` and `b` parameters.
 
 ## Local development
 
 Use Node.js 24.x. C01 was verified with Node.js 24.13.0 and npm 11.6.2.
 
-- `npm ci` installs the locked dependencies.
-- `npm run dev` starts Vite.
-- `npm run build` creates the production build in `dist/`.
-- `npm run preview` serves the production build locally.
-- Dev and build generate data from `COMPAIR_EXPERIMENTS_FILE` when set. Otherwise they look for `data/experiments.json` and then the sibling starter-kit fixture.
+- `npm ci --prefix client` installs the locked frontend dependencies.
+- `npm ci --prefix server` installs Express dependencies. Place the fixture at `server/data/experiments.json` or set `COMPAIR_EXPERIMENTS_FILE` to its absolute path, then run `npm start --prefix server`.
+- `npm run dev --prefix client` starts Vite in a separate terminal.
+- `npm run build --prefix client` creates the production build in `client/dist/`.
+- `npm run preview --prefix client` serves the production build locally.
+- Dev and preview forward `/api` to Express at `http://127.0.0.1:3001` by default. Set `COMPAIR_API_ORIGIN` to override it. The frontend build runs independently of Express and the fixture.
+- Set the Vercel project Root Directory to `client` for C05.
 
 **Source repository:** [AYushgupta4387/Compair](https://github.com/AYushgupta4387/Compair), branch `main`. Design, plan, and tracker changes are local as of this handover. **Deployment:** Vercel selected. Deployment pending.
 
@@ -39,10 +41,16 @@ Use Node.js 24.x. C01 was verified with Node.js 24.13.0 and npm 11.6.2.
 | C01 | Verified locally | C02 is next                                                    | Clean install, dev startup, production build, and Chromium navigation checks at 1280, 768, and 375 px                    |
 | C02 | Verified locally | C03 is next. Remote fixture provisioning remains release work. | Build and HTTP checks passed. All 400 summaries and curves match the source. Repeat generation produced identical bytes. |
 | C03 | Verified locally | C04 is next                                                    | Production build and Chromium checks passed for all 400 rows, selection, retry, and responsive scrolling.                |
-| C04 | Verified locally | C05 on the static-data path | Production build, Chromium acceptance checks, and independent comparison analysis checks passed. |
-| C05 | Not started      | C01–C04 and deployment access                                  | Pending                                                                                                                  |
+| C04 | Verified locally | C07 migrates its data requests. | Production build, Chromium acceptance checks, and independent comparison analysis checks passed. |
+| C05 | Blocked          | Approved fixture source, deployed Express HTTPS origin, and deployment access | Production routing and public demo checks pending. |
+| C06 | Verified locally | C07 | Express response and fixture validation checks passed. |
+| C07 | Changes requested | Reject non-string IDs in the client metrics helper and rerun the suite. | Production build, routing configuration, and Chromium acceptance checks passed. One invalid-input contract case failed. |
 
 ## Handover updates
+
+- **Repository README and verification · 2026-12-02.** Added root setup, API, and deployment documentation and reviewed it against the current client and server configuration. The client production build and all seven C07 tests passed against the starter fixture after tightening metrics requests to reject non-string run IDs. C05 remains the next release task.
+
+- **App directories · 2026-12-02.** Moved the Vite app, npm package, and Vercel configuration into `client/`. Express remains in `server/`. The client production build passed. Verified all 400 fixture summaries, a metrics lookup, and the Vite proxy and Vercel rewrite configuration. Both processes started, but the sandbox denied loopback HTTP requests. C05 remains next, including setting the Vercel Root Directory to `client` and verifying deployed routing.
 
 - **Axios integration · 2026-12-02.** Moved summary and curve requests in `src/experiments/data.js` to one Axios client. The production build and transport checks passed for fixture reads, base paths, empty curves, HTTP failure and retry, cache revalidation, malformed JSON, schema validation, and in-flight cancellation. The next release or Express integration task remains as listed above.
 
@@ -62,3 +70,8 @@ Update the row when work begins, blocks, enters review, or passes verification. 
 - **C06 CORS follow-up.** Applied Express CORS middleware to the read-only API. Local HTTP checks passed for both default Vite origins, the FRONTEND_ORIGIN override, unlisted origins, JSON 404 responses, and GET preflight. C07 remains the next migration ticket.
 
 - **C06 server structure follow-up.** Matched the CompleteGPT reference with a direct Express entry point, one router export, and named controllers. Kept the JSON model and service. Local HTTP checks passed for all 400 ranked summaries, finished and partial curves, JSON 404, and CORS preflight. Startup still reports a missing fixture. C07 remains the next migration ticket.
+
+- **C07 · 2026-12-02.** Moved Axios requests to `src/api/runs.js`. Home uses the Express ranking and Comparison loads each curve from the API. Removed static generation. `npm run build` passed with Express stopped and the fixture override pointing to a missing file. The build contained no generated data. A separate contract check compared all ranked summaries and one curve per status against the fixture. Chromium against the production preview verified all 400 rows in API order, combined filters, duration sorting, pointer and keyboard selection, retry after HTTP 503, both curves, and comparison refresh. Browser data requests used `/api`.
+- **C07 routing review.** Verified that the Vercel configuration emits the external API rewrite before the Comparison fallback. The Express listener keeps its loopback default and accepts a `HOST` override for deployment. C05 must verify the live routing with the approved fixture and deployed Express origin.
+
+- **C07 independent review · 2026-12-02.** The frontend build passed with Express stopped and the fixture override set to a missing file. The output contained no static run data. Added [Node contract tests](tests/c07.test.mjs) and [Chromium acceptance checks](tests/c07-browser.mjs). Node checked all 400 summaries and every curve against the fixture, ranking edge cases, invalid fixtures and responses, cancellation, comparison URLs and analysis, and routing configuration. The invalid metrics ID test failed because an array containing a valid ID was coerced into a string and sent as a request. Both packages lack an npm test script. Run the Node suite with `node --test` and the Chromium checks against a built client with `node tests/c07-browser.mjs`. Chromium passed against the local Vite production preview and Express, including a list failure and retry, combined filters, sorting, pointer and keyboard selection, link refresh, a failed curve, invalid pairs, and responsive containment. The module boundaries match the architecture spec. The chart's Run B color differs from the design spec and predates C07. The original plan still describes static data above the Express migration. C05 retains live deployment verification.

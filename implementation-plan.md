@@ -6,7 +6,7 @@
 
 ## Scope and build order
 
-The [Express migration](#express-migration-proposed) is ready for review. If approved, complete C06 and C07 before C04 so Comparison can use the API from the start. Verify the production API and frontend together in C05.
+The [Express migration](#express-migration) follows C04 and precedes C05. C01–C04 document the original static build; C06 and C07 supersede its data delivery. Verify the production API and frontend together in C05.
 
 | Ticket | Deliverable                                              | Depends on    | Budget |
 | ------ | -------------------------------------------------------- | ------------- | ------ |
@@ -55,7 +55,7 @@ These screenshots are references for layout and hierarchy. Use the dark tokens a
 
 Set up the dev/build/preview scripts and the source structure above. Create the responsive shell with Home at `/` and Comparison at `/comparison`. Wire the shared selection state contract. Give Comparison its functional empty state and link back to Home. Use a minimal placeholder on Home until C03 embeds its feature. Document the selected Node version and local commands.
 
-**Acceptance criteria**
+### Acceptance criteria
 
 - A clean dependency install succeeds and `npm run dev` and `npm run build` work.
 - Both routes render inside the same Compair shell. Sidebar links and browser Back/Forward navigate correctly. The active link exposes `aria-current="page"`.
@@ -70,7 +70,7 @@ Set up the dev/build/preview scripts and the source structure above. Create the 
 
 Keep the provided fixture intact and build a reproducible generator that produces the two asset shapes above. Validate unique IDs, supported statuses, and matching metric column lengths. Integrate generation into dev and build. Supply a clear diagnostic when fixture validation fails. The frontend tickets own their browser data calls.
 
-**Acceptance criteria**
+### Acceptance criteria
 
 - A clean production build generates 400 distinct summaries, covering 353 finished, 18 running, and 29 crashed runs, with no metric arrays in summaries.
 - Curves preserve source values and end at the last recorded step. A completed run and a crashed run with partial points both match their source data. Null summary values remain null and zero stays numeric.
@@ -84,7 +84,7 @@ Keep the provided fixture intact and build a reproducible generator that produce
 
 Build Home's complete flow from loading the list through selecting and navigating with a pair. Add `listRuns()` to Experiment Data and the rank function to Experiment Analysis. Keep the table, toolbar, and user-facing load states in Home. Use native row checkboxes and a visible selection count.
 
-**Acceptance criteria**
+### Acceptance criteria
 
 - All 400 unique rows are accessible and expose the specified columns. The default rank is visible, follows the stated grouping and tie rules, and marks partial and unavailable metrics.
 - The researcher can select any two distinct runs using pointer or keyboard. A third attempt preserves the original pair and explains how to choose another. **Compare selected** is enabled only with two IDs, opens Comparison, and preserves the pair on return.
@@ -99,7 +99,7 @@ Build Home's complete flow from loading the list through selecting and navigatin
 
 Build the Comparison route as a complete view of a selected pair. Read both summaries from the shared summary load or through `listRuns()`. Add `getRunMetrics(id)` to Experiment Data, load each curve independently, and keep result and setting rows available as curves load. Add comparison logic to Experiment Analysis and keep chart and settings rendering within the feature. Reuse the C01 empty state.
 
-**Acceptance criteria**
+### Acceptance criteria
 
 - For a valid pair, Run A and Run B use selection order consistently across results, chart, and settings. Higher accuracy and lower loss lead independently, ties are explicit, and accuracy gaps use percentage points. Training duration is shown as a trade-off.
 - Compare the raw values before formatting. Missing values display **Unavailable**. Incomplete values are labeled partial, and any leader based on them is labeled provisional. Highlight changed settings without attributing performance to an individual setting.
@@ -115,14 +115,14 @@ Build the Comparison route as a complete view of a selected pair. Read both summ
 
 Run the production build and give a fresh reviewer the local or deployed link and the acceptance criteria. Choose a real pair with a verified trade-off for the interview. Configure Vercel so both route URLs resolve directly, publish the source and app, and update the root `decisions.md` with the actual choices, alternatives, and cuts.
 
-**Acceptance criteria**
+### Acceptance criteria
 
 - From a clean browser session at the public link, the reviewer can browse all runs, rank them, select two, open Comparison, and explain a trade-off using metrics and the curve.
 - Both URLs load directly. A valid shared Comparison URL restores the pair on refresh and direct visits. Missing, duplicate, and unknown IDs show a usable recovery state.
 - Verify the two-finished-run case, an incomplete run, one failed curve, a failed list request with retry, and keyboard navigation at desktop and narrow widths. Record verification evidence and defects in [state.md](state.md).
 - The public GitHub source contains the same revision used for the demo, with root `decisions.md`. Record the deployed URL, commit, demo pair, and a small live-change example in [state.md](state.md).
 
-## Express migration (proposed)
+## Express migration
 
 ### C06 Build the read-only Express API
 
@@ -136,7 +136,7 @@ Run the production build and give a fresh reviewer the local or deployed link an
 
 ### C07 Switch React to the API and remove static generation
 
-**Type:** Frontend integration. **Depends on:** C06. **Next:** C04.
+**Type:** Frontend integration. **Depends on:** C06. **Next:** C05.
 
 1. Move browser fetch and response validation to `src/api/runs.js`. Use a Vite proxy for local `/api` requests and route `/api/*` to Express in production before the SPA fallback.
 2. Update Home to consume the ranked API response. Keep interactive filters, sorting, selection, and retry in React. Provide the metrics fetch for C04 so Comparison can load each curve independently.

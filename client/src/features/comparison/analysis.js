@@ -1,19 +1,3 @@
-const statusOrder = { finished: 0, running: 1, crashed: 2 };
-
-export function rankRuns(runs) {
-  return runs.toSorted((left, right) => {
-    const statusDifference =
-      statusOrder[left.status] - statusOrder[right.status];
-    if (statusDifference) return statusDifference;
-
-    const leftAccuracy = left.summary.bestValAccuracy ?? -Infinity;
-    const rightAccuracy = right.summary.bestValAccuracy ?? -Infinity;
-    if (leftAccuracy !== rightAccuracy) return rightAccuracy - leftAccuracy;
-
-    return left.id.localeCompare(right.id, "en");
-  });
-}
-
 const settingLabels = {
   model: "Model",
   optimizer: "Optimizer",

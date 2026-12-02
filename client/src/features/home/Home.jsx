@@ -17,9 +17,8 @@ import {
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate, useOutletContext } from "react-router";
-import { rankRuns } from "../../experiments/analysis.js";
-import { comparisonPath } from "../../experiments/comparison-url.js";
-import { listRuns } from "../../experiments/data.js";
+import { comparisonPath } from "../../app/comparison-url.js";
+import { listRuns } from "../../api/runs.js";
 import "./home.css";
 
 const emptyRuns = [];
@@ -152,7 +151,7 @@ export default function Home() {
     listRuns({ signal: controller.signal }).then(
       (runs) => {
         if (!controller.signal.aborted) {
-          setRequest({ status: "ready", runs: rankRuns(runs) });
+          setRequest({ status: "ready", runs });
         }
       },
       () => {

@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { NavLink, Navigate, Outlet, Route, Routes } from "react-router";
 import Comparison from "../features/comparison/Comparison.jsx";
 import Home from "../features/home/Home.jsx";
-import { comparisonPath } from "../experiments/comparison-url.js";
+import { comparisonPath } from "./comparison-url.js";
 
 function AppShell() {
   const [selection, setSelection] = useState({

@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, Navigate, useOutletContext, useSearchParams } from "react-router";
-import { compareRuns } from "../../experiments/analysis.js";
-import { comparisonPath, readComparisonPair } from "../../experiments/comparison-url.js";
-import { listRuns } from "../../experiments/data.js";
+import { compareRuns } from "./analysis.js";
+import { comparisonPath, readComparisonPair } from "../../app/comparison-url.js";
+import { listRuns } from "../../api/runs.js";
 import "./comparison.css";
 
 const AccuracyChart = lazy(() => import("./AccuracyChart.jsx"));
