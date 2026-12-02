@@ -2,7 +2,7 @@
 
 **Phase** · Implementation. C01–C04, C06, and C07 have been verified locally.
 
-**Next action** · Run the submission demo locally. C05 deployment is deferred.
+**Next action** · Run the production browser acceptance checks for C05.
 
 ## Context for a fresh session
 
@@ -27,7 +27,7 @@ Use Node.js 24.x. C01 was verified with Node.js 24.13.0 and npm 11.6.2.
 - `npm run preview --prefix client` serves the production build locally.
 - Dev and preview forward `/api` to Express at `http://127.0.0.1:3001` by default. The frontend build runs independently of Express and the fixture.
 
-**Source repository:** [AYushgupta4387/Compair](https://github.com/AYushgupta4387/Compair), branch `main`. Design, plan, and tracker changes are local as of this handover. **Deployment:** Vercel selected. Deployment pending.
+**Source repository:** [AYushgupta4387/Compair](https://github.com/AYushgupta4387/Compair), branch `main`. **Deployment:** [Compair production](https://compair-gold.vercel.app/) serves commit `f091ab2`.
 
 **Data:** The [supplied starter fixture](../../starter-kit/data/experiments.json) was verified locally. It contains 400 unique runs with aligned curve arrays. The source is outside the repository. See [the data spec](specs/database.md) for verification details.
 
@@ -41,11 +41,13 @@ Use Node.js 24.x. C01 was verified with Node.js 24.13.0 and npm 11.6.2.
 | C02 | Verified locally | C03 is next. Remote fixture provisioning remains release work. | Build and HTTP checks passed. All 400 summaries and curves match the source. Repeat generation produced identical bytes. |
 | C03 | Verified locally | C04 is next                                                    | Production build and Chromium checks passed for all 400 rows, selection, retry, and responsive scrolling.                |
 | C04 | Verified locally | C07 migrates its data requests. | Production build, Chromium acceptance checks, and independent comparison analysis checks passed. |
-| C05 | Blocked          | Approved fixture source, deployed Express HTTPS origin, and deployment access | Production routing and public demo checks pending. |
+| C05 | Deployed | Production browser acceptance checks remain | Vercel reports Ready. Home and direct Comparison return the app, and both API paths return JSON through Vercel. |
 | C06 | Verified locally | C07 | Express response and fixture validation checks passed. |
 | C07 | Verified locally | C05 release | Fixture-independent build, all seven Node checks, and Chromium acceptance checks passed. |
 
 ## Handover updates
+
+- **C05 frontend deployment · 2026-12-02.** The GitHub push automatically deployed `f091ab2` to the Vercel `compair` project. Verified HTTP 200 for Home and a direct Comparison link, 400 summaries through `/api/runs`, and 200 samples each for `run-0332` and `run-0001`. The same revision was also Ready on the existing `compair-one` project. Production browser interaction and failure-state checks remain.
 
 - **C05 Vercel routing · 2026-12-02.** Pushed `d776a8c` to `main`. The Vercel configuration in `client/` forwards `/api/*` to Render and serves the app for direct Comparison links. The local Vite production build passed. The next step is to deploy the `client` directory on Vercel and verify the public Comparison route and both API endpoints. Vercel MCP tools were unavailable in the current session.
 
