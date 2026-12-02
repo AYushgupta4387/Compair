@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link } from "react-router";
 
 export default function Comparison() {
   return (
@@ -9,5 +9,5 @@ export default function Comparison() {
         <Link to="/">Go to runs</Link>
       </section>
     </>
-  )
+  );
 }

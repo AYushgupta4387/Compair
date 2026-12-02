@@ -34,13 +34,13 @@ Use Node.js 24.x. C01 was verified with Node.js 24.13.0 and npm 11.6.2.
 
 ## Ticket tracker
 
-| ID | Status | Dependency or next step | Verification evidence |
-| --- | --- | --- | --- |
-| C01 | Verified locally | C02 is next | Clean install, dev startup, production build, and Chromium navigation checks at 1280, 768, and 375 px |
+| ID  | Status           | Dependency or next step                                        | Verification evidence                                                                                                    |
+| --- | ---------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| C01 | Verified locally | C02 is next                                                    | Clean install, dev startup, production build, and Chromium navigation checks at 1280, 768, and 375 px                    |
 | C02 | Verified locally | C03 is next. Remote fixture provisioning remains release work. | Build and HTTP checks passed. All 400 summaries and curves match the source. Repeat generation produced identical bytes. |
-| C03 | Not started | C01 and C02 | Pending |
-| C04 | Not started | C01–C03 for integration | Pending |
-| C05 | Not started | C01–C04 and deployment access | Pending |
+| C03 | Not started      | C01 and C02                                                    | Pending                                                                                                                  |
+| C04 | Not started      | C01–C03 for integration                                        | Pending                                                                                                                  |
+| C05 | Not started      | C01–C04 and deployment access                                  | Pending                                                                                                                  |
 
 ## Handover updates
 

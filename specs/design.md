@@ -4,19 +4,19 @@ Compair is a dark workspace for reviewing training experiments. Use GitHub's pro
 
 ## Screen overview
 
-| Screen | Content and actions | State coverage |
-| --- | --- | --- |
-| Home | Shared navigation, dataset count, active ranking, selection count, Compare selected, and a semantic metrics table. | Loading, empty, failure with Retry, selected rows, third selection guidance, partial and unavailable data. |
-| Comparison | Same navigation, named pair, Results, Validation accuracy, and Training settings. | No pair with Go to runs, two complete runs, a partial run, one or both unavailable curves. |
+| Screen     | Content and actions                                                                                                | State coverage                                                                                             |
+| ---------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Home       | Shared navigation, dataset count, active ranking, selection count, Compare selected, and a semantic metrics table. | Loading, empty, failure with Retry, selected rows, third selection guidance, partial and unavailable data. |
+| Comparison | Same navigation, named pair, Results, Validation accuracy, and Training settings.                                  | No pair with Go to runs, two complete runs, a partial run, one or both unavailable curves.                 |
 
 ## Design language and visual identity
 
-| Reference | Pattern to adopt in Compair |
-| --- | --- |
-| [GitHub Actions](https://github.com/primer/react/actions) | Pair a quiet sidebar with a dense list that leads with the run identity and makes status easy to scan. Use this as the Home reference. |
-| [GitHub Issues](https://github.com/primer/react/issues) | Keep the list controls, selection affordances, and repeated rows visually related. Separate rows with thin rules and reserve color for useful signals. |
-| [GitHub repository view](https://github.com/primer/react) | Use compact headers, modestly rounded containers, smaller secondary metadata, and a restrained action hierarchy. |
-| [GitHub Compare](https://docs.github.com/en/pull-requests/how-tos/commit-changes/comparing-commits) | Establish which two entities are being compared before presenting the differences. Give both runs equal visual weight and align corresponding values. |
+| Reference                                                                                           | Pattern to adopt in Compair                                                                                                                            |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [GitHub Actions](https://github.com/primer/react/actions)                                           | Pair a quiet sidebar with a dense list that leads with the run identity and makes status easy to scan. Use this as the Home reference.                 |
+| [GitHub Issues](https://github.com/primer/react/issues)                                             | Keep the list controls, selection affordances, and repeated rows visually related. Separate rows with thin rules and reserve color for useful signals. |
+| [GitHub repository view](https://github.com/primer/react)                                           | Use compact headers, modestly rounded containers, smaller secondary metadata, and a restrained action hierarchy.                                       |
+| [GitHub Compare](https://docs.github.com/en/pull-requests/how-tos/commit-changes/comparing-commits) | Establish which two entities are being compared before presenting the differences. Give both runs equal visual weight and align corresponding values.  |
 
 - Use a plain **Compair** wordmark at the top of the rail. Use 16 px [Octicons](https://primer.style/octicons/) for navigation, sorting, and statuses. Pair icons with text where the meaning matters.
 - Use flat surfaces, fine horizontal dividers, left-aligned headings, and dense rows. A panel should group a tool or a related set of data.
@@ -27,20 +27,20 @@ Compair is a dark workspace for reviewing training experiments. Use GitHub's pro
 
 These are Compair's fixed dark-theme values. The role names follow Primer's semantic approach and the hex values are the project's design targets. [Primer color usage](https://primer.style/product/getting-started/foundations/color-usage/) · [Primer color primitives](https://primer.style/product/primitives/color/)
 
-| Role | Value | Application |
-| --- | --- | --- |
-| Canvas | `#0D1117` | Main background, table body, chart plot |
-| Subtle surface | `#151B23` | Table header, panel header, secondary controls |
-| Hover surface | `#212830` | Hovered navigation items, rows, and secondary buttons |
-| Divider | `#30363D` | Decorative row separators and panel borders |
-| Control outline | `#6E7681` | Unchecked checkbox and input boundaries where the outline identifies the control |
-| Default text | `#F0F6FC` | Headings, run names, and primary metric values |
-| Secondary text | `#9198A1` | Supporting metadata, inactive icons, and chart labels |
-| Interactive accent | `#58A6FF` | Links, focus rings, selected checkboxes, and current navigation marker |
-| Selected surface | `#14243A` | Selected rows and current navigation item |
-| Primary fill / hover | `#238636` / `#1F7730` | **Compare selected** with `#FFFFFF` text in both states |
-| Finished / running / crashed | `#3FB950` / `#D29922` / `#F85149` | Status icons and labels paired with explicit text |
-| Run A / Run B | `#58A6FF` / `#BC8CFF` | Solid and dashed comparison lines, respectively |
+| Role                         | Value                             | Application                                                                      |
+| ---------------------------- | --------------------------------- | -------------------------------------------------------------------------------- |
+| Canvas                       | `#0D1117`                         | Main background, table body, chart plot                                          |
+| Subtle surface               | `#151B23`                         | Table header, panel header, secondary controls                                   |
+| Hover surface                | `#212830`                         | Hovered navigation items, rows, and secondary buttons                            |
+| Divider                      | `#30363D`                         | Decorative row separators and panel borders                                      |
+| Control outline              | `#6E7681`                         | Unchecked checkbox and input boundaries where the outline identifies the control |
+| Default text                 | `#F0F6FC`                         | Headings, run names, and primary metric values                                   |
+| Secondary text               | `#9198A1`                         | Supporting metadata, inactive icons, and chart labels                            |
+| Interactive accent           | `#58A6FF`                         | Links, focus rings, selected checkboxes, and current navigation marker           |
+| Selected surface             | `#14243A`                         | Selected rows and current navigation item                                        |
+| Primary fill / hover         | `#238636` / `#1F7730`             | **Compare selected** with `#FFFFFF` text in both states                          |
+| Finished / running / crashed | `#3FB950` / `#D29922` / `#F85149` | Status icons and labels paired with explicit text                                |
+| Run A / Run B                | `#58A6FF` / `#BC8CFF`             | Solid and dashed comparison lines, respectively                                  |
 
 Use the selected surface together with a checked box or active nav marker. Use status hues on compact labels and icons. Use neutral text and explicit leader or tie labels for metric outcomes. Keep chart identity stable across the header, legend, and curves.
 
@@ -48,13 +48,13 @@ Use the selected surface together with a checked box or active nav marker. Use s
 
 Use `-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`. Use the system monospace stack for run IDs and configuration values such as learning rates. Use tabular figures in all aligned numeric columns. [Primer typography](https://primer.style/product/getting-started/foundations/typography/)
 
-| Role | Size / line height | Weight |
-| --- | --- | --- |
-| Wordmark | 16 / 24 px | 600 |
-| Page heading | 24 / 32 px | 600 |
-| Section heading | 16 / 24 px | 600 |
-| Navigation, controls, and row values | 14 / 20 px | 400, with 600 for emphasized labels and run names |
-| Metadata, statuses, and chart ticks | 12 / 16 px | 400 or 500 |
+| Role                                 | Size / line height | Weight                                            |
+| ------------------------------------ | ------------------ | ------------------------------------------------- |
+| Wordmark                             | 16 / 24 px         | 600                                               |
+| Page heading                         | 24 / 32 px         | 600                                               |
+| Section heading                      | 16 / 24 px         | 600                                               |
+| Navigation, controls, and row values | 14 / 20 px         | 400, with 600 for emphasized labels and run names |
+| Metadata, statuses, and chart ticks  | 12 / 16 px         | 400 or 500                                        |
 
 Right-align accuracy, loss, and duration. Show accuracy to two decimal places as a percentage, loss to four decimals, and duration in minutes. Show accuracy differences in percentage points. Calculate ordering and differences from source values before formatting. Preserve leading zeros in run IDs. Use **Unavailable** for missing values.
 
@@ -80,13 +80,13 @@ Right-align accuracy, loss, and duration. Show accuracy to two decimal places as
 
 ## Buttons and input fields
 
-| Control | Appearance and behavior |
-| --- | --- |
-| Primary button | 32 px minimum height, 12 px horizontal padding, 6 px radius, and a semibold label. Use the green primary fill for **Compare selected** once two runs are checked. Before then, show the disabled state and keep the selection count visible beside it. |
-| Secondary button | Neutral fill and visible boundary. Use for **Retry** and other supporting actions. Use the hover surface on pointer hover. |
-| Text link | Accent text with a visible underline on hover or focus. Use a link when the action navigates to a screen. |
-| Row checkbox | Native checkbox with a 16 px visual mark and a larger cell target. Give it an accessible name such as **Select lucky-panda-399**. On a third attempt, preserve the existing pair and show **Deselect a run to choose another** beside the selection count. |
-| Input or select | If a ranking picker or optional filter is included, use a native control with a visible label, 32 px minimum height, 6 px radius, subdued fill, and visible outline. Use hint text for examples and label the field independently. |
+| Control          | Appearance and behavior                                                                                                                                                                                                                                    |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Primary button   | 32 px minimum height, 12 px horizontal padding, 6 px radius, and a semibold label. Use the green primary fill for **Compare selected** once two runs are checked. Before then, show the disabled state and keep the selection count visible beside it.     |
+| Secondary button | Neutral fill and visible boundary. Use for **Retry** and other supporting actions. Use the hover surface on pointer hover.                                                                                                                                 |
+| Text link        | Accent text with a visible underline on hover or focus. Use a link when the action navigates to a screen.                                                                                                                                                  |
+| Row checkbox     | Native checkbox with a 16 px visual mark and a larger cell target. Give it an accessible name such as **Select lucky-panda-399**. On a third attempt, preserve the existing pair and show **Deselect a run to choose another** beside the selection count. |
+| Input or select  | If a ranking picker or optional filter is included, use a native control with a visible label, 32 px minimum height, 6 px radius, subdued fill, and visible outline. Use hint text for examples and label the field independently.                         |
 
 Use a visible 2 px focus ring with a 2 px offset. On touch layouts, give controls roughly 44 px targets. Use text or an accessibility label for icon-only controls. Keep actions in sentence case and use one primary action per toolbar. [Primer Button](https://primer.style/product/components/button/) · [TextInput](https://primer.style/product/components/text-input/) · [Checkbox](https://primer.style/product/components/checkbox/)
 

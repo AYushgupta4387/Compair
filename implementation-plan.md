@@ -6,13 +6,13 @@
 
 ## Scope and build order
 
-| Ticket | Deliverable | Depends on | Budget |
-| --- | --- | --- | --- |
-| C01 | Scaffold the React project and shared navigation | None | 15 min |
-| C02 | Deliver experiment summaries and curves as static assets | C01 | 20 min |
-| C03 | Browse, rank, and select runs on Home | C01, C02 | 40 min |
-| C04 | Compare a selected pair and inspect the evidence | C01, C02, C03 | 60 min |
-| C05 | Verify, deploy, and prepare the interview handoff | C01–C04 | 45 min |
+| Ticket | Deliverable                                              | Depends on    | Budget |
+| ------ | -------------------------------------------------------- | ------------- | ------ |
+| C01    | Scaffold the React project and shared navigation         | None          | 15 min |
+| C02    | Deliver experiment summaries and curves as static assets | C01           | 20 min |
+| C03    | Browse, rank, and select runs on Home                    | C01, C02      | 40 min |
+| C04    | Compare a selected pair and inspect the evidence         | C01, C02, C03 | 60 min |
+| C05    | Verify, deploy, and prepare the interview handoff        | C01–C04       | 45 min |
 
 C03 and C04 are the two user-facing feature slices. Each owns the complete frontend flow for its screen, including its data reads, interactions, and recovery states. C02 owns the linked data delivery for both flows. C01 and C05 cover scaffolding and release. An agent can take any ticket whose dependencies are done using the instructions and interfaces below.
 
@@ -22,12 +22,12 @@ The three-hour path covers one ranking and one chart. Shareable comparison URLs 
 
 ## Project structure and public interfaces
 
-| Module | Location | Public interface and ownership |
-| --- | --- | --- |
-| Shell and shared session | `src/app/` | Route layout and navigation. Provides `selectedRunIds` and `toggleRun(id)` to both routes. The toggle preserves selection order and reports when the two-run limit is reached. |
-| Experiment data | `data/`, `scripts/`, `src/experiments/data.js` | `listRuns()` returns all summaries. `getRunMetrics(id)` returns one curve. Both are asynchronous. Asset paths, parsing, and HTTP errors stay inside the module. |
-| Experiment analysis | `src/experiments/analysis.js` | `rankRuns(runs)` returns a ranked copy. `compareRuns(left, right)` returns metric outcomes, gaps, and settings differences from raw values. Add functions as their feature tickets need them. |
-| Home and Comparison | `src/features/home/`, `src/features/comparison/` | Each exports its route component. Tables, chart rendering, and view-specific states stay internal to their respective features. Feature modules do not import one another. |
+| Module                   | Location                                         | Public interface and ownership                                                                                                                                                                |
+| ------------------------ | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shell and shared session | `src/app/`                                       | Route layout and navigation. Provides `selectedRunIds` and `toggleRun(id)` to both routes. The toggle preserves selection order and reports when the two-run limit is reached.                |
+| Experiment data          | `data/`, `scripts/`, `src/experiments/data.js`   | `listRuns()` returns all summaries. `getRunMetrics(id)` returns one curve. Both are asynchronous. Asset paths, parsing, and HTTP errors stay inside the module.                               |
+| Experiment analysis      | `src/experiments/analysis.js`                    | `rankRuns(runs)` returns a ranked copy. `compareRuns(left, right)` returns metric outcomes, gaps, and settings differences from raw values. Add functions as their feature tickets need them. |
+| Home and Comparison      | `src/features/home/`, `src/features/comparison/` | Each exports its route component. Tables, chart rendering, and view-specific states stay internal to their respective features. Feature modules do not import one another.                    |
 
 Place shared design tokens and base styles in `src/styles/`. Keep the original fixture in `data/` and generated assets in an ignored `public/data/` directory. Generate assets as part of dev and production build commands. Preserve the existing planning files and visual preview.
 

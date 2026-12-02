@@ -10,18 +10,18 @@ The build includes a default ranking, one validation accuracy chart, and shareab
 
 ## Reading guide
 
-| File | Purpose |
-| --- | --- |
-| [overview.md](overview.md) | Product context, scope, and reading order |
-| [requirements.md](requirements.md) | Priorities, behavior, and acceptance criteria |
-| [user-flows.md](user-flows.md) | Researcher journeys and recovery |
-| [design.md](design.md) | Design source, references, and verification notes |
-| [architecture.md](architecture.md) | Module boundaries and dependencies |
-| [data-flows.md](data-flows.md) | End-to-end technical flows |
-| [database.md](database.md) | Fixture and storage contract |
-| [api.md](api.md) | Read interfaces and proposed delivery contracts |
-| [tech-stack.md](tech-stack.md) | Confirmed and proposed technology choices |
-| [constraints.md](constraints.md) | Delivery limits, exclusions, and risks |
-| [testing.md](testing.md) | Verification against requirements |
-| [decisions.md](decisions.md) | Decision index and rationale |
-| [open-questions.md](open-questions.md) | Recommendations awaiting agreement |
+| File                                   | Purpose                                           |
+| -------------------------------------- | ------------------------------------------------- |
+| [overview.md](overview.md)             | Product context, scope, and reading order         |
+| [requirements.md](requirements.md)     | Priorities, behavior, and acceptance criteria     |
+| [user-flows.md](user-flows.md)         | Researcher journeys and recovery                  |
+| [design.md](design.md)                 | Design source, references, and verification notes |
+| [architecture.md](architecture.md)     | Module boundaries and dependencies                |
+| [data-flows.md](data-flows.md)         | End-to-end technical flows                        |
+| [database.md](database.md)             | Fixture and storage contract                      |
+| [api.md](api.md)                       | Read interfaces and proposed delivery contracts   |
+| [tech-stack.md](tech-stack.md)         | Confirmed and proposed technology choices         |
+| [constraints.md](constraints.md)       | Delivery limits, exclusions, and risks            |
+| [testing.md](testing.md)               | Verification against requirements                 |
+| [decisions.md](decisions.md)           | Decision index and rationale                      |
+| [open-questions.md](open-questions.md) | Recommendations awaiting agreement                |
