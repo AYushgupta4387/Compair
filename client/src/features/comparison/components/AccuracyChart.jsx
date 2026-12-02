@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { getRunMetrics } from "../../api/runs.js";
+import { getRunMetrics } from "../../../api/runs.js";
 
 const strokes = ["#58a6ff", "#bc8cff"];
 

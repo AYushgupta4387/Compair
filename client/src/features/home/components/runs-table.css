@@ -1,0 +1,149 @@
+.runs-scroll {
+  max-height: 70vh;
+  overflow: auto;
+  scroll-padding-top: 44px;
+  border-radius: 0 0 7px 7px;
+}
+
+.runs-scroll:focus-visible {
+  outline-offset: 2px;
+}
+
+.runs-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  white-space: nowrap;
+}
+
+.runs-table th,
+.runs-table td {
+  height: 44px;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--divider);
+  text-align: left;
+}
+
+.runs-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.runs-table .run-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.runs-table thead svg {
+  vertical-align: text-bottom;
+  color: var(--accent);
+}
+
+.run-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.run-sort:hover {
+  text-decoration: underline;
+}
+
+.runs-table .run-sort-idle {
+  color: #9198a1;
+}
+
+.runs-table tbody th {
+  font-weight: 600;
+}
+
+.runs-table tbody tr:hover {
+  background: var(--hover);
+}
+
+.runs-table tbody tr.run-selected {
+  background: var(--selected);
+}
+
+.runs-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.run-id {
+  font-family: ui-monospace, monospace;
+}
+
+.runs-table .run-selection {
+  padding: 0;
+  text-align: center;
+}
+
+.runs-table thead .run-selection {
+  padding-inline: 4px;
+}
+
+.run-selection label {
+  display: grid;
+  min-height: 44px;
+  min-width: 44px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.run-selection input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.run-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.run-status-finished {
+  color: #3fb950;
+}
+
+.run-status-running {
+  color: #d29922;
+}
+
+.run-status-crashed {
+  color: #f85149;
+}
+
+.runs-table tr:not(.run-selected):hover .run-status-crashed {
+  color: #ff6860;
+}
+
+@media (max-width: 767px) {
+  .compare-button,
+  .runs-retry,
+  .runs-filters select,
+  .run-sort {
+    min-height: 44px;
+  }
+
+  .runs-scroll {
+    scroll-padding-top: 53px;
+  }
+
+  .runs-toast-close {
+    width: 44px;
+    height: 44px;
+  }
+}

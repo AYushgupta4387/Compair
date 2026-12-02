@@ -1,8 +1,8 @@
 import { ArrowSwitchIcon, HomeIcon } from "@primer/octicons-react";
 import { useCallback, useState } from "react";
 import { NavLink, Navigate, Outlet, Route, Routes } from "react-router";
-import Comparison from "../features/comparison/Comparison.jsx";
-import Home from "../features/home/Home.jsx";
+import Comparison from "../features/comparison/index.js";
+import Home from "../features/home/index.js";
 import { comparisonPath } from "./comparison-url.js";
 
 function AppShell() {
