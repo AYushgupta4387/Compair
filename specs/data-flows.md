@@ -1,0 +1,9 @@
+# Vertical data flows
+
+| Flow | Trigger and inputs | Processing and output | Recovery and edge cases |
+| --- | --- | --- | --- |
+| F1 · Browse and rank (R1, R2, R6, R7) | Home mounts or the researcher retries. No query inputs. | Home shows loading. Experiment Data reads and decodes the lightweight list. Analysis groups finished, running, and crashed, then ranks each group by descending raw peak accuracy, missing last, ties by ID. Home shows rows, active rank, and partial or unavailable labels. | A failed read shows Retry. A successful empty result shows the empty state. Zero remains numeric. |
+| F2 · Assemble the pair (R3) | Checkbox or keyboard action with a known run ID. | Shell validates the ID against loaded summaries and updates the ordered pair. Home displays the count and enables navigation at two selections. No data write or service call. | Selecting a third keeps the pair. Deselecting removes that ID. Navigation preserves the pair. A missing or invalid pair yields the Comparison empty state. |
+| F3 · Compare the evidence (R4–R7) | Comparison opens with two ordered IDs from the URL or the current selection. | Validate URL IDs against the list and resolve both summaries. Analysis compares raw metric and parameter values. Render results and settings in selection order while Experiment Data loads each curve independently. Chart uses source step and validation accuracy. | Missing summaries cannot produce a misleading pair. Unavailable series get local feedback. Preserve usable results and prevent late responses from a previous pair from updating the current one. |
+
+Under the proposed static strategy, asset generation during the build validates and converts the fixture. Browser reads go to the static host. Selection and analysis remain local. A starter-server implementation would preserve the client interfaces while changing the data adapter.
