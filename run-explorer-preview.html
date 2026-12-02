@@ -1,0 +1,93 @@
+<section id="run-explorer-preview">
+  <header><small>Image classification</small><h2>Experiment runs</h2><p>Finished runs · Ranked by peak validation accuracy</p></header>
+  <div class="run-list">
+    <table>
+      <thead><tr><th scope="col">Compare</th><th scope="col">Run</th><th scope="col">Peak accuracy ↓</th><th scope="col">Final loss</th><th scope="col">Training time</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" aria-label="Compare run 182" data-run="0" checked></td><th scope="row">Run 182 <small>ResNet-50</small></th><td>91.8%</td><td>0.29</td><td>78 min</td></tr>
+        <tr><td><input type="checkbox" aria-label="Compare run 247" data-run="1" checked></td><th scope="row">Run 247 <small>ViT Small</small></th><td>91.6%</td><td>0.26</td><td>49 min</td></tr>
+        <tr><td><input type="checkbox" aria-label="Compare run 315" data-run="2"></td><th scope="row">Run 315 <small>ResNet-50</small></th><td>90.9%</td><td>0.32</td><td>55 min</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="comparison">
+    <h3>Run comparison</h3>
+    <p class="verdict" aria-live="polite"></p>
+    <div class="detail">
+      <figure>
+        <figcaption>Validation accuracy during training</figcaption>
+        <svg viewBox="0 0 400 144" role="img" aria-label="Two validation accuracy curves over sampled training steps">
+          <path class="grid" d="M40 19H390 M40 59H390 M40 99H390" fill="none"/>
+          <g class="ticks"><text x="4" y="23">95%</text><text x="4" y="63">80%</text><text x="4" y="103">65%</text><text x="40" y="121">0</text><text x="365" y="121">199</text><text x="143" y="140">Sampled training step</text></g>
+          <polyline class="first" fill="none" stroke-width="3" />
+          <polyline class="second" fill="none" stroke-width="3" stroke-dasharray="6 4" />
+        </svg>
+        <div class="legend"><span></span><span></span></div>
+      </figure>
+      <table class="settings" aria-label="Training settings"><thead><tr><th scope="col">Setting</th><th scope="col"></th><th scope="col"></th></tr></thead>
+        <tbody><tr><th scope="row">Optimizer</th><td></td><td></td></tr><tr><th scope="row">Learning rate</th><td></td><td></td></tr><tr><th scope="row">Batch size</th><td></td><td></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<style>
+#run-explorer-preview { color-scheme: light dark; background:light-dark(#fff,#151a24); color:light-dark(#182337,#e7edf7); border:1px solid light-dark(#dce4ef,#344157); border-radius:14px; overflow:hidden; font:14px/1.45 system-ui,sans-serif; }
+#run-explorer-preview header,#run-explorer-preview .comparison { padding:20px 24px; }
+#run-explorer-preview header { background:light-dark(#f3f6fd,#202a3d); }
+#run-explorer-preview h2,#run-explorer-preview h3,#run-explorer-preview p,#run-explorer-preview figure { margin:0; }
+#run-explorer-preview small,#run-explorer-preview .ticks { color:light-dark(#4b5f79,#b1c0d6); }
+#run-explorer-preview table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+#run-explorer-preview th,#run-explorer-preview td { padding:9px 12px; text-align:left; border-bottom:1px solid light-dark(#e0e6f0,#343e50); }
+#run-explorer-preview .run-list { overflow-x:auto; }
+#run-explorer-preview tbody th small { display:block; }
+#run-explorer-preview tr:has(input:checked) { background:light-dark(#f3f6fd,#212c41); }
+#run-explorer-preview input { accent-color:light-dark(#2c56bc,#94b0ff); }
+#run-explorer-preview .detail { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:start; gap:20px; margin-top:16px; }
+#run-explorer-preview svg { width:100%; display:block; overflow:visible; }
+#run-explorer-preview .ticks { fill:currentColor; font-size:13px; }
+#run-explorer-preview .grid { stroke:light-dark(#dce4ef,#344157); }
+#run-explorer-preview .first { stroke:light-dark(#3055bd,#9ab0ff); }
+#run-explorer-preview .second { stroke:light-dark(#08795e,#72dbb6); }
+#run-explorer-preview .legend { display:flex; gap:16px; }
+#run-explorer-preview .legend span::before { content:''; display:inline-block; width:18px; margin-right:6px; vertical-align:middle; border-top:3px solid light-dark(#3055bd,#9ab0ff); }
+#run-explorer-preview .legend span+span::before { border-top:3px dashed light-dark(#08795e,#72dbb6); }
+@media(max-width:650px) { #run-explorer-preview .detail { grid-template-columns:1fr; } #run-explorer-preview header,#run-explorer-preview .comparison { padding:14px; } }
+</style>
+<script>
+{
+  const root = document.getElementById('run-explorer-preview');
+  const checks = [...root.querySelectorAll('input[data-run]')];
+  const runs = [
+    { name:'Run 182', accuracy:91.8, minutes:78, settings:['AdamW','0.0003','64'], points:'40,98 90,73 140,62 190,45 240,40 290,37 340,28 390,32' },
+    { name:'Run 247', accuracy:91.6, minutes:49, settings:['AdamW','0.0001','32'], points:'40,95 90,62 140,49 190,41 240,35 290,32 340,31 390,28' },
+    { name:'Run 315', accuracy:90.9, minutes:55, settings:['SGD','0.001','64'], points:'40,99 90,83 140,67 190,58 240,47 290,38 340,34 390,30' }
+  ];
+  let selected = [0, 1];
+  function render() {
+    const pair = selected.map(index => runs[index]).sort((a, b) => b.accuracy - a.accuracy);
+    const detail = root.querySelector('.detail');
+    const verdict = root.querySelector('.verdict');
+    detail.hidden = pair.length !== 2;
+    detail.style.display = pair.length === 2 ? '' : 'none';
+    if (pair.length !== 2) {
+      verdict.textContent = 'Select two runs to compare their results.';
+      return;
+    }
+    const [leader, other] = pair;
+    const minutes = leader.minutes - other.minutes;
+    verdict.textContent = leader.name + ' leads by ' + (leader.accuracy - other.accuracy).toFixed(1) + ' percentage points and trained ' + Math.abs(minutes) + ' min ' + (minutes > 0 ? 'longer.' : 'faster.');
+    pair.forEach((run, index) => {
+      root.querySelectorAll('polyline')[index].setAttribute('points', run.points);
+      root.querySelectorAll('.legend span')[index].textContent = run.name;
+      root.querySelectorAll('.settings thead th')[index + 1].textContent = run.name;
+      root.querySelectorAll('.settings tbody tr').forEach((row, setting) => row.cells[index + 1].textContent = run.settings[setting]);
+    });
+  }
+  checks.forEach((check, index) => check.addEventListener('change', () => {
+    selected = check.checked ? [...selected, index].slice(-2) : selected.filter(item => item !== index);
+    checks.forEach((item, position) => item.checked = selected.includes(position));
+    render();
+  }));
+  render();
+}
+</script>
