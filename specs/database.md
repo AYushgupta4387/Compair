@@ -4,9 +4,9 @@ The proposed MVP publishes a read-only snapshot of the supplied fixture. It need
 
 | Entity | Fields and relationships |
 | --- | --- |
-| Run summary | Unique string `id`, string `name`, status enum `finished\|running\|crashed`, numeric `durationMinutes`, `params` with string model and optimizer and numeric learningRate, batchSize, epochs, and dropout. `summary.bestValAccuracy` and `summary.finalValLoss` are numbers or null. `tags` is a string array in the proposed shape. Confirm any optional fields from source. |
+| Run summary | Unique string `id`, string `name`, status enum `finished\|running\|crashed`, numeric `durationMinutes`, and string-array `tags`. `params` contains string model and optimizer, numeric learningRate, batchSize, and epochs, and optional numeric dropout. The fixture omits dropout in 24 runs. Both `summary.bestValAccuracy` and `summary.finalValLoss` are numbers or null. |
 | Metric point | Belongs to one run through the curve asset's run ID. `step` is a nonnegative integer sample index. `trainLoss`, `valLoss`, `valAccuracy`, and `learningRate` carry source numeric values. The supplied fixture has five aligned arrays per run, with 40–200 points, no null point values, and strictly ascending steps. |
 
 The proposed conversion preserves fixture identifiers and numeric precision, validates unique run IDs, supported statuses, and aligned source metric arrays, and emits strictly ascending steps. Accuracy is a fraction used for percent display. Final loss means the last recorded validation loss. An empty point array is representable. Never infer missing measurements or fill a partial series past its last point. The UI uses neither relative age nor synthetic timestamps for ranking.
 
-Regenerate the snapshot from the original fixture when it changes. Version any future incompatible shape with the matching client build. Removal occurs through a replacement snapshot. No runtime mutations, defaults that synthesize measurements, or database migrations are needed.
+Run `npm run generate:data` to regenerate the local snapshot. Dev and production builds run the same generator automatically. It reads `COMPAIR_EXPERIMENTS_FILE` when set, otherwise tries `data/experiments.json` and the supplied sibling starter-kit location. The fixture and generated output are ignored by Git. A remote build will need an approved fixture source.

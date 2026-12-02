@@ -4,7 +4,7 @@
 - **Two-screen dashboard.** Home contains the table of all 400 runs. Comparison shows any two selected runs. Both screens share a sidebar with Home and Comparison as its two entries. Detailed comparison is limited to two runs for this build.
 - **Build constraints.** Use React, target a three-hour build window, and use a compact dark interface with readable data tables.
 - **Design reference.** Use GitHub's Actions, Issues, and Compare views and Primer's product patterns as references for the compact dark dashboard. Apply those patterns to Compair's experiment workflow and visual identity. See [design.md](specs/design.md).
-- **Starter kit.** Use its experiment data as the source. Static JSON delivery is the proposed deployment approach, subject to fixture access and publication terms.
+- **Starter kit.** Generate static JSON from its experiment data for local dev and builds. This keeps the read flow in one app. Public deployment needs an approved fixture source.
 - **Ranking.** Show finished, running, then crashed runs, ranked within each group by peak validation accuracy. Label leaders based on incomplete results provisional.
 - **Shareable comparisons.** Include direct links that restore both selected runs in order.
 - **Tools.** Use Recharts for the chart and Vercel for deployment.
