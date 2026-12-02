@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://compair-3osk.onrender.com/api/:path*"
+    },
+    {
+      "source": "/comparison",
+      "destination": "/index.html"
+    }
+  ]
+}
