@@ -1,6 +1,6 @@
 # Compair implementation plan
 
-**Status:** Proposed for review. Implementation starts when the product owner asks to proceed.
+**Status:** C01–C04, C06, and C07 are implemented. See [project state](state.md) for verification and release blockers.
 
 **Outcome:** A researcher opens the deployed app, browses all 400 training runs, selects any two distinct runs, and explains their choice using validation metrics, training duration, curves, and settings.
 
@@ -18,11 +18,13 @@ The [Express migration](#express-migration) follows C04 and precedes C05. C01–
 
 C03 and C04 are the two user-facing feature slices. Each owns the complete frontend flow for its screen, including its data reads, interactions, and recovery states. C02 owns the linked data delivery for both flows. C01 and C05 cover scaffolding and release. An agent can take any ticket whose dependencies are done using the instructions and interfaces below.
 
-**Proposed defaults for the build:** Vite with React and JavaScript, a client-side router with history URLs, and plain CSS with shared theme tokens. Use the starter experiment fixture as static data and hold the selected IDs in React state above both routes. The pair survives route changes. Comparison carries the ordered IDs in its URL and restores a valid pair on direct visits and refresh. Show all runs by default. List finished runs first, then running, then crashed. Within each status group, sort by descending peak validation accuracy, put missing values last, and break ties by run ID. See [requirements](specs/requirements.md) for the draft status of these choices.
+**Current implementation:** The Vite and React frontend reads ranked summaries and curves through same-origin `/api` requests. Express validates and serves the starter fixture. The React shell holds the selected IDs across routes, and Comparison restores the ordered pair from its URL on direct visits and refresh. Express orders runs by status (finished, running, then crashed), then by descending peak validation accuracy, with unavailable values last and ties broken by run ID. See the [architecture](specs/architecture.md) and [API contract](specs/api.md) for current module paths and interfaces.
 
 The build covers the default ranking, interactive column sorting, status and model filters, one chart, and shareable comparison URLs. The release requires the public deployment, GitHub source, and root `decisions.md`.
 
-## Project structure and public interfaces
+## Original static implementation (C01–C04)
+
+This section records the original structure and data contract. C06 and C07 replaced static data delivery with Express and removed the generator.
 
 | Module                   | Location                                         | Public interface and ownership                                                                                                                                                                |
 | ------------------------ | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

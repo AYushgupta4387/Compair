@@ -1,8 +1,8 @@
 # Compair project state and handover
 
-**Phase** · Implementation. C01–C04 and C06 have been verified locally. C07 has an open finding from independent review.
+**Phase** · Implementation. C01–C04, C06, and C07 have been verified locally.
 
-**Next action** · Resolve the C07 API input validation finding and rerun its tests. C05 still requires permission to serve the fixture, an Express HTTPS origin, and deployment access.
+**Next action** · C05 release. Confirm permission to serve the fixture, provision the Express HTTPS origin, and verify the Vercel app and API together.
 
 ## Context for a fresh session
 
@@ -44,9 +44,12 @@ Use Node.js 24.x. C01 was verified with Node.js 24.13.0 and npm 11.6.2.
 | C04 | Verified locally | C07 migrates its data requests. | Production build, Chromium acceptance checks, and independent comparison analysis checks passed. |
 | C05 | Blocked          | Approved fixture source, deployed Express HTTPS origin, and deployment access | Production routing and public demo checks pending. |
 | C06 | Verified locally | C07 | Express response and fixture validation checks passed. |
-| C07 | Changes requested | Reject non-string IDs in the client metrics helper and rerun the suite. | Production build, routing configuration, and Chromium acceptance checks passed. One invalid-input contract case failed. |
+| C07 | Verified locally | C05 release | Fixture-independent build, all seven Node checks, and Chromium acceptance checks passed. |
 
 ## Handover updates
+
+- **C07 review follow-up · 2026-12-02.** Confirmed the existing string guard rejects non-string IDs before sending a request. Matched Run B's chart color to the design specification, clarified the Express migration in the plan, and recorded the verification results. The fixture-independent production build, all seven Node checks, Chromium regression checks, and `git diff --check` passed.
+- **C05 demo preparation · 2026-12-02.** Local comparison pair `/comparison?a=run-0332&b=run-0081` uses two finished runs with 200 samples each. Run A reaches 81.84% peak validation accuracy with 0.2091 final validation loss in 70 minutes. Run B reaches 80.61% with 0.2152 loss in 47 minutes. Run A gains 1.23 percentage points, while Run B takes 23 minutes less. Verify the pair again at the public URL during release.
 
 - **Repository README and verification · 2026-12-02.** Added root setup, API, and deployment documentation and reviewed it against the current client and server configuration. The client production build and all seven C07 tests passed against the starter fixture after tightening metrics requests to reject non-string run IDs. C05 remains the next release task.
 
@@ -74,4 +77,4 @@ Update the row when work begins, blocks, enters review, or passes verification. 
 - **C07 · 2026-12-02.** Moved Axios requests to `src/api/runs.js`. Home uses the Express ranking and Comparison loads each curve from the API. Removed static generation. `npm run build` passed with Express stopped and the fixture override pointing to a missing file. The build contained no generated data. A separate contract check compared all ranked summaries and one curve per status against the fixture. Chromium against the production preview verified all 400 rows in API order, combined filters, duration sorting, pointer and keyboard selection, retry after HTTP 503, both curves, and comparison refresh. Browser data requests used `/api`.
 - **C07 routing review.** Verified that the Vercel configuration emits the external API rewrite before the Comparison fallback. The Express listener keeps its loopback default and accepts a `HOST` override for deployment. C05 must verify the live routing with the approved fixture and deployed Express origin.
 
-- **C07 independent review · 2026-12-02.** The frontend build passed with Express stopped and the fixture override set to a missing file. The output contained no static run data. Added [Node contract tests](tests/c07.test.mjs) and [Chromium acceptance checks](tests/c07-browser.mjs). Node checked all 400 summaries and every curve against the fixture, ranking edge cases, invalid fixtures and responses, cancellation, comparison URLs and analysis, and routing configuration. The invalid metrics ID test failed because an array containing a valid ID was coerced into a string and sent as a request. Both packages lack an npm test script. Run the Node suite with `node --test` and the Chromium checks against a built client with `node tests/c07-browser.mjs`. Chromium passed against the local Vite production preview and Express, including a list failure and retry, combined filters, sorting, pointer and keyboard selection, link refresh, a failed curve, invalid pairs, and responsive containment. The module boundaries match the architecture spec. The chart's Run B color differs from the design spec and predates C07. The original plan still describes static data above the Express migration. C05 retains live deployment verification.
+- **C07 independent review · 2026-12-02.** The frontend build passed with Express stopped and the fixture override set to a missing file. The output contained no static run data. Node checked all 400 summaries and every curve against the fixture, ranking edge cases, invalid fixtures and responses, cancellation, comparison URLs and analysis, and routing configuration. The invalid metrics ID test failed because an array containing a valid ID was coerced into a string and sent as a request. Chromium passed against the local Vite production preview and Express, including a list failure and retry, combined filters, sorting, pointer and keyboard selection, link refresh, a failed curve, invalid pairs, and responsive containment. The module boundaries match the architecture spec. The chart's Run B color differs from the design spec and predates C07. The original plan still describes static data above the Express migration. C05 retains live deployment verification.

@@ -37,10 +37,9 @@ Vite forwards `/api` to `http://127.0.0.1:3001`. Set `COMPAIR_API_ORIGIN` in the
 
 ```sh
 npm run build --prefix client
-node --test tests/c07.test.mjs
 ```
 
-The build writes to `client/dist/` and can run without Express or the fixture. The tests require the starter fixture at the path configured above. To serve the production build locally, keep Express running and use `npm run preview --prefix client`.
+The build writes to `client/dist/` and can run without Express or the fixture. To serve the production build locally, keep Express running with the fixture and use `npm run preview --prefix client`.
 
 ## Project structure
 
@@ -48,7 +47,6 @@ The build writes to `client/dist/` and can run without Express or the fixture. T
 | --- | --- |
 | `client/` | React and Vite frontend with React Router, TanStack Table, Recharts, and Axios |
 | `server/` | Express API that reads the JSON fixture and ranks runs |
-| `tests/` | Data contract, comparison, routing, and browser checks |
 | `specs/` | Product requirements and technical specifications |
 
 The API exposes `GET /api/runs` for ranked run summaries and `GET /api/runs/:id/metrics` for per-step metrics. See the [API contract](specs/api.md) and [server README](server/README.md).

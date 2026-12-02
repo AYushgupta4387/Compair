@@ -10,7 +10,7 @@ import {
 } from "recharts";
 import { getRunMetrics } from "../../api/runs.js";
 
-const strokes = ["#58a6ff", "#f2cc60"];
+const strokes = ["#58a6ff", "#bc8cff"];
 
 function useCurve(id) {
   const [curve, setCurve] = useState({ status: "loading" });
