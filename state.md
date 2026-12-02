@@ -47,6 +47,10 @@ Use Node.js 24.x. C01 was verified with Node.js 24.13.0 and npm 11.6.2.
 
 ## Handover updates
 
+- **C05 Vercel routing · 2026-12-02.** Pushed `d776a8c` to `main`. The Vercel configuration in `client/` forwards `/api/*` to Render and serves the app for direct Comparison links. The local Vite production build passed. The next step is to deploy the `client` directory on Vercel and verify the public Comparison route and both API endpoints. Vercel MCP tools were unavailable in the current session.
+
+- **C05 Render API verification · 2026-12-02.** Set `HOST=0.0.0.0` on the [Compair Render service](https://dashboard.render.com/web/srv-dc7uuo3rjlhs73d6f8rg). The redeploy of `8ba990c` went live. HTTPS checks returned HTTP 200 JSON for `/api/runs` (400 summaries) and `/api/runs/run-0332/metrics` (200 samples). The next step for a public demo is frontend deployment and end-to-end verification against this API.
+
 - **C07 review follow-up · 2026-12-02.** Confirmed the existing string guard rejects non-string IDs before sending a request. Matched Run B's chart color to the design specification, clarified the Express migration in the plan, and recorded the verification results. The fixture-independent production build, all seven Node checks, Chromium regression checks, and `git diff --check` passed.
 - **C05 demo preparation · 2026-12-02.** Local comparison pair `/comparison?a=run-0332&b=run-0081` uses two finished runs with 200 samples each. Run A reaches 81.84% peak validation accuracy with 0.2091 final validation loss in 70 minutes. Run B reaches 80.61% with 0.2152 loss in 47 minutes. Run A gains 1.23 percentage points, while Run B takes 23 minutes less. Verify the pair again at the public URL during release.
 
@@ -86,3 +90,7 @@ Update the row when work begins, blocks, enters review, or passes verification. 
 - **Local demo · 2026-12-02.** Removed the Vercel configuration and pinned the Vite API proxy to the default local Express listener. The client build and both Vite proxy configuration checks passed.
 
 - **Home table and toast · 2026-12-02.** Restored TanStack Table sorting and filtering plus the dismissible selection-limit toast. The client build passed. Chromium verified the 400-row table, sorting, filtering and reset, the two-run limit, toast fit at 375 px, dismissal, and repeat warning. The demo remains local.
+
+- **Home clear selection · 2026-12-02.** Added a toolbar button that clears visible and filtered-out selections and dismisses the selection-limit warning. The production build and Chromium checks passed for clearing one run and a filtered pair, preserving filters, and disabling comparison after clearing. The next step is the local submission demo.
+
+- **C04 Results alignment · 2026-12-02.** Right-aligned both run headings and status cells with the numeric values in Results. The production build and diff checks passed. Browser rendering was not rechecked. Next step is the local submission demo.

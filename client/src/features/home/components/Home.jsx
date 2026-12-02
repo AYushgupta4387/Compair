@@ -108,6 +108,16 @@ export default function Home({ request, retry, selected, setSelected }) {
             </button>
             <span role="status">{selected.length} of 2 selected</span>
             <button
+              type="button"
+              disabled={!selected.length}
+              onClick={() => {
+                setSelected([]);
+                setLimit(false);
+              }}
+            >
+              Clear selection
+            </button>
+            <button
               className="primary"
               disabled={selected.length !== 2}
               onClick={() => navigate(comparisonPath(selected))}

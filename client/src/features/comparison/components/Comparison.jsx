@@ -57,7 +57,7 @@ function ComparisonTable({ title, pair, results, children }) {
             <tr>
               <th scope="col">{results ? "Metric" : "Setting"}</th>
               {pair.map((run, index) => (
-                <th scope="col" key={run.id}>
+                <th scope="col" key={run.id} className={results ? "number" : undefined}>
                   {labels[index]}
                   <small>{run.name}</small>
                 </th>
@@ -80,7 +80,7 @@ function ComparisonResults({ pair }) {
         <tr>
           <th scope="row">Run status</th>
           {pair.map((run) => (
-            <td key={run.id} className={"status " + run.status}>
+            <td key={run.id} className={"number status " + run.status}>
               {run.status}
               <small>{run.id}</small>
             </td>

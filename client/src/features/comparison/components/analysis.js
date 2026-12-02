@@ -13,7 +13,7 @@ function compareMetric(values, higherIsBetter, provisional) {
   if (left === right) return { values, outcome: "tie", provisional };
   return {
     values,
-    outcome: (left > right) === higherIsBetter ? "a" : "b",
+    outcome: left > right === higherIsBetter ? "a" : "b",
     gap: Math.abs(left - right),
     provisional,
   };
@@ -23,9 +23,21 @@ export function compareRuns(left, right) {
   const pair = [left, right];
   const provisional = pair.some((run) => run.status !== "finished");
   return {
-    accuracy: compareMetric(pair.map((run) => run.summary.bestValAccuracy), true, provisional),
-    loss: compareMetric(pair.map((run) => run.summary.finalValLoss), false, provisional),
-    duration: compareMetric(pair.map((run) => run.durationMinutes), false, provisional),
+    accuracy: compareMetric(
+      pair.map((run) => run.summary.bestValAccuracy),
+      true,
+      provisional,
+    ),
+    loss: compareMetric(
+      pair.map((run) => run.summary.finalValLoss),
+      false,
+      provisional,
+    ),
+    duration: compareMetric(
+      pair.map((run) => run.durationMinutes),
+      false,
+      provisional,
+    ),
     settings: Object.entries(settingLabels).map(([key, label]) => ({
       key,
       label,
