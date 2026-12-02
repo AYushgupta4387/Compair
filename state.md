@@ -2,7 +2,7 @@
 
 **Phase** · Implementation. C01–C04, C06, and C07 have been verified locally.
 
-**Next action** · C05 release. Confirm permission to serve the fixture, provision the Express HTTPS origin, and verify the Vercel app and API together.
+**Next action** · Run the submission demo locally. C05 deployment is deferred.
 
 ## Context for a fresh session
 
@@ -12,9 +12,9 @@
 
 **Confirmed:** Problem 4, React, a three-hour target, shared navigation with Home and Comparison, all 400 runs browsable, exactly two runs compared, and a compact dark interface inspired by GitHub and Primer.
 
-**Confirmed additions** · Use the starter data, include shareable comparisons, rank finished then running then crashed by peak validation accuracy within each group, and label incomplete-run leaders provisional. Deploy on Vercel and use Recharts.
+**Confirmed additions** · Use the starter data, include shareable comparisons, rank finished then running then crashed by peak validation accuracy within each group, and label incomplete-run leaders provisional. Use Recharts and run the demo locally.
 
-**Local stack** · Vite, JavaScript, React Router in history mode, Primer Octicons, TanStack Table, Recharts, Axios, plain CSS, and Express backed by a JSON fixture. Comparison URLs encode Run A and Run B as the `a` and `b` parameters.
+**Local stack** · Vite, JavaScript, React Router in history mode, Recharts, Fetch, plain CSS, and Express backed by a JSON fixture. Comparison URLs encode Run A and Run B as the `a` and `b` parameters.
 
 ## Local development
 
@@ -25,8 +25,7 @@ Use Node.js 24.x. C01 was verified with Node.js 24.13.0 and npm 11.6.2.
 - `npm run dev --prefix client` starts Vite in a separate terminal.
 - `npm run build --prefix client` creates the production build in `client/dist/`.
 - `npm run preview --prefix client` serves the production build locally.
-- Dev and preview forward `/api` to Express at `http://127.0.0.1:3001` by default. Set `COMPAIR_API_ORIGIN` to override it. The frontend build runs independently of Express and the fixture.
-- Set the Vercel project Root Directory to `client` for C05.
+- Dev and preview forward `/api` to Express at `http://127.0.0.1:3001` by default. The frontend build runs independently of Express and the fixture.
 
 **Source repository:** [AYushgupta4387/Compair](https://github.com/AYushgupta4387/Compair), branch `main`. Design, plan, and tracker changes are local as of this handover. **Deployment:** Vercel selected. Deployment pending.
 
@@ -81,3 +80,9 @@ Update the row when work begins, blocks, enters review, or passes verification. 
 
 
 - **C03/C04 component refactor · 2026-12-02.** Added Home and Comparison feature entry points and extracted their table, toolbar, toast, and comparison presentation components. Split the Home styles at the table rules to keep each feature file within 200 lines. The Vite production build, feature structure and line-count checks, stylesheet and chart source comparisons, and comparison edge-case assertions passed. Reviewed route imports, selection and retry wiring, and the lazy chart import. Browser interaction was not rerun. C05 remains the next release task.
+
+- **Client MVP simplification · 2026-12-02.** Consolidated client source from 20 files and 1,676 lines to 12 files and 728 lines. Replaced Axios and TanStack Table with Fetch and native table sorting and filtering. Removed icon and toast UI in favor of labels and inline selection guidance. The production build, request and share-link checks, and Chromium smoke test passed against the starter fixture. Chromium covered 400 rows, sorting, filtering and reset, the two-run limit, results and settings, both curves, direct-link refresh, selection restoration, invalid-link recovery, and 375 px layout. C05 release verification remains pending.
+
+- **Local demo · 2026-12-02.** Removed the Vercel configuration and pinned the Vite API proxy to the default local Express listener. The client build and both Vite proxy configuration checks passed.
+
+- **Home table and toast · 2026-12-02.** Restored TanStack Table sorting and filtering plus the dismissible selection-limit toast. The client build passed. Chromium verified the 400-row table, sorting, filtering and reset, the two-run limit, toast fit at 375 px, dismissal, and repeat warning. The demo remains local.

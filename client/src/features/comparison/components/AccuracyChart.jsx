@@ -10,72 +10,42 @@ import {
 } from "recharts";
 import { getRunMetrics } from "../../../api/runs.js";
 
-const strokes = ["#58a6ff", "#bc8cff"];
+const colors = ["#58a6ff", "#bc8cff"];
+const formatPercent = (value) => (value * 100).toFixed(2) + "%";
 
-function useCurve(id) {
-  const [curve, setCurve] = useState({ status: "loading" });
+export default function AccuracyChart({ pair, labels }) {
+  const [curves, setCurves] = useState({});
+  const [leftId, rightId] = pair.map((run) => run.id);
 
   useEffect(() => {
     const controller = new AbortController();
-    getRunMetrics(id, { signal: controller.signal })
-      .then((points) => {
-        if (controller.signal.aborted) return;
-        setCurve(
-          points.some((point) => point.valAccuracy !== null)
-            ? { status: "ready", points }
-            : { status: "empty" },
-        );
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setCurve({ status: "error" });
-      });
+    for (const id of [leftId, rightId]) {
+      getRunMetrics(id, controller.signal).then(
+        (points) => {
+          if (!controller.signal.aborted)
+            setCurves((current) => ({ ...current, [id]: points }));
+        },
+        () => {
+          if (!controller.signal.aborted)
+            setCurves((current) => ({ ...current, [id]: null }));
+        },
+      );
+    }
     return () => controller.abort();
-  }, [id]);
+  }, [leftId, rightId]);
 
-  return curve;
-}
-
-const percent = (value) => `${(value * 100).toFixed(2)}%`;
-const curveMessages = {
-  loading: "Loading curve…",
-  empty: "No validation accuracy samples.",
-  error: "Curve could not load.",
-};
-
-function AccuracyTooltip({ active, label, series }) {
-  if (!active || label == null) return null;
-
-  const samples = series.flatMap((curve) => {
-    const point = curve.points.find(({ step }) => step === Number(label));
-    return point?.valAccuracy != null
-      ? [{ name: curve.name, value: point.valAccuracy }]
-      : [];
+  const series = pair.map((run, index) => {
+    const points = curves[run.id];
+    return {
+      label: labels[index] + " · " + run.name,
+      points,
+      samples: points?.filter((point) => point.valAccuracy != null).length ?? 0,
+      partial: run.status !== "finished",
+      color: colors[index],
+      dash: index === 1 ? "6 4" : undefined,
+    };
   });
-  if (!samples.length) return null;
-
-  return (
-    <div className="accuracy-tooltip">
-      <strong>Sampled step {label}</strong>
-      {samples.map(({ name, value }) => (
-        <div key={name}>
-          {name} · {percent(value)}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export default function AccuracyChart({ pair, labels }) {
-  const left = useCurve(pair[0].id);
-  const right = useCurve(pair[1].id);
-  const series = [left, right].map((curve, index) => ({
-    ...curve,
-    name: `${labels[index]} · ${pair[index].name}`,
-    stroke: strokes[index],
-    dash: index === 1 ? "6 4" : undefined,
-    partial: pair[index].status !== "finished",
-  }));
-  const available = series.filter((curve) => curve.status === "ready");
+  const available = series.filter(({ samples }) => samples > 0);
   const steps = [
     ...new Set(
       available.flatMap(({ points }) => points.map(({ step }) => step)),
@@ -83,41 +53,41 @@ export default function AccuracyChart({ pair, labels }) {
   ].sort((a, b) => a - b);
 
   return (
-    <section
-      className="comparison-panel"
-      aria-labelledby="accuracy-chart-title"
-    >
-      <h2 id="accuracy-chart-title">Validation accuracy</h2>
-      <ul className="curve-legend" aria-label="Chart series">
-        {series.map((curve) => (
-          <li key={curve.name}>
+    <section className="panel">
+      <h2>Validation accuracy</h2>
+      <ul className="legend" aria-label="Chart series">
+        {series.map(({ label, points, samples, partial, color, dash }) => (
+          <li key={label}>
             <span
-              className="curve-swatch"
               aria-hidden="true"
               style={{
-                borderColor: curve.stroke,
-                borderTopStyle: curve.dash ? "dashed" : "solid",
+                borderColor: color,
+                borderTopStyle: dash ? "dashed" : "solid",
               }}
             />
-            <span>
-              {curve.name}
-              {curve.partial && <small>Partial</small>}
-              {curveMessages[curve.status] && (
-                <small role="status">{curveMessages[curve.status]}</small>
-              )}
-            </span>
+            {label}
+            {partial && " · Partial"}
+            {!samples && (
+              <small role="status">
+                {points === undefined
+                  ? "Loading curve…"
+                  : points === null
+                    ? "Curve could not load."
+                    : "No validation accuracy samples."}
+              </small>
+            )}
           </li>
         ))}
       </ul>
-      {available.length > 0 && (
-        <div className="accuracy-chart">
+      {!!available.length && (
+        <div className="chart">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
               data={steps.map((step) => ({ step }))}
-              margin={{ top: 8, right: 16, bottom: 25 }}
+              margin={{ right: 18, bottom: 24 }}
               aria-label="Validation accuracy by sampled training step"
             >
-              <CartesianGrid vertical={false} stroke="#30363d" />
+              <CartesianGrid stroke="#30363d" vertical={false} />
               <XAxis
                 dataKey="step"
                 type="number"
@@ -127,31 +97,46 @@ export default function AccuracyChart({ pair, labels }) {
                 label={{
                   value: "Sampled training step",
                   position: "insideBottom",
-                  offset: -17,
+                  offset: -15,
                   fill: "#aab4bf",
                 }}
               />
               <YAxis
-                type="number"
                 domain={[0, 1]}
-                width={52}
+                tickFormatter={formatPercent}
+                width={65}
                 stroke="#aab4bf"
-                tickFormatter={(value) => `${Math.round(value * 100)}%`}
               />
-              <Tooltip content={<AccuracyTooltip series={available} />} />
-              {available.map((curve) => (
+              <Tooltip
+                content={({ active, label }) =>
+                  active && (
+                    <div className="panel chart-tooltip">
+                      <strong>Sampled step {label}</strong>
+                      {available.map((curve) => {
+                        const value = curve.points.find(
+                          (point) => point.step === Number(label),
+                        )?.valAccuracy;
+                        return value == null ? null : (
+                          <div key={curve.label}>
+                            {curve.label} · {formatPercent(value)}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )
+                }
+              />
+              {available.map(({ label, points, samples, color, dash }) => (
                 <Line
-                  key={curve.name}
-                  name={curve.name}
-                  data={curve.points}
+                  key={label}
+                  name={label}
+                  data={points}
                   dataKey="valAccuracy"
-                  stroke={curve.stroke}
+                  type="linear"
+                  stroke={color}
                   strokeWidth={2}
-                  strokeDasharray={curve.dash}
-                  dot={
-                    curve.points.filter((point) => point.valAccuracy !== null)
-                      .length === 1
-                  }
+                  strokeDasharray={dash}
+                  dot={samples === 1}
                   isAnimationActive={false}
                 />
               ))}

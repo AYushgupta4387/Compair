@@ -18,7 +18,7 @@ Compair is a dark workspace for reviewing training experiments. Use GitHub's pro
 | [GitHub repository view](https://github.com/primer/react)                                           | Use compact headers, modestly rounded containers, smaller secondary metadata, and a restrained action hierarchy.                                       |
 | [GitHub Compare](https://docs.github.com/en/pull-requests/how-tos/commit-changes/comparing-commits) | Establish which two entities are being compared before presenting the differences. Give both runs equal visual weight and align corresponding values.  |
 
-- Use a plain **Compair** wordmark at the top of the rail. Use 16 px [Octicons](https://primer.style/octicons/) for navigation, sorting, and statuses. Pair icons with text where the meaning matters.
+- Use a plain **Compair** wordmark at the top of the rail. Use visible text for navigation and statuses, with arrows for the active ranking or sort.
 - Use flat surfaces, fine horizontal dividers, left-aligned headings, and dense rows. A panel should group a tool or a related set of data.
 - Keep page titles literal and use sentence case in labels, for example **Training runs**, **Peak validation accuracy**, and **Compare selected**.
 - Omit gradients, glass effects, neon highlights, oversized hero text, decorative badges, and dashboard KPI tiles. Reserve visual emphasis for the selection, active ranking, and differences between the two runs.
@@ -97,7 +97,7 @@ Use a visible 2 px focus ring with a 2 px offset. On touch layouts, give control
 1. Start with **Training runs** and a compact count showing the dataset size. Keep the title and count visible without a separate summary card.
 2. Put the active ranking, **0 of 2 selected** counter, and **Compare selected** button in a compact toolbar attached to the table. On narrow screens, allow the controls to wrap in reading order.
 3. Render one bordered table. Columns are selection, run, model, status, peak validation accuracy, final validation loss, and training duration. Keep numeric headers and cells right-aligned. Use an arrow and an accessible sort state to identify the ranked column.
-4. Give selected rows a subtle blue background and a visible checkmark. Use a lighter neutral hover on other rows. Show status with a small icon plus **Finished**, **Running**, or **Crashed**. Label partial metrics where they appear.
+4. Give selected rows a subtle blue background and a visible checkmark. Use a lighter neutral hover on other rows. Show status as **Finished**, **Running**, or **Crashed**. Label partial metrics where they appear.
 5. Use a loading state within the table area and a concise inline error with **Retry** if the list cannot load.
 
 [Primer DataTable](https://primer.style/product/components/data-table/) · [StateLabel](https://primer.style/product/components/state-label/)

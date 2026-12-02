@@ -1,75 +1,171 @@
-import { useEffect, useState } from "react";
-import { Link, Navigate, useOutletContext, useSearchParams } from "react-router";
-import ComparisonDetails from "./ComparisonDetails.jsx";
-import { comparisonPath, readComparisonPair } from "../../../app/comparison-url.js";
-import { listRuns } from "../../../api/runs.js";
-import "./comparison.css";
+import { lazy, Suspense, useEffect } from "react";
+import { Link, Navigate, useSearchParams } from "react-router";
+import {
+  comparisonPath,
+  readComparisonPair,
+} from "../../../app/comparison-url.js";
+import { compareRuns } from "./analysis.js";
 
-function EmptyComparison({ invalid = false }) {
+const AccuracyChart = lazy(() => import("./AccuracyChart.jsx"));
+const labels = ["Run A", "Run B"];
+const results = [
+  ["accuracy", "Peak validation accuracy", (n) => (n * 100).toFixed(2) + "%"],
+  ["loss", "Final validation loss", (n) => n.toFixed(4)],
+  ["duration", "Training duration", (n) => n + " min"],
+];
+
+function describeResult(key, { outcome, gap, provisional }) {
+  if (outcome === "unavailable") return "Comparison unavailable";
+  if (outcome === "tie") return provisional ? "Tie so far" : "Tie";
+  const name = outcome === "a" ? labels[0] : labels[1];
+  const amount = key === "accuracy" ? gap * 100 : gap;
+  const digits = key === "loss" ? 4 : 2;
+  const rounded = amount.toFixed(digits);
+  const difference = Number(rounded)
+    ? rounded
+    : "< " + (10 ** -digits).toFixed(digits);
+  if (key === "duration")
+    return (
+      name +
+      " took " +
+      difference +
+      " min less" +
+      (provisional ? " so far" : "")
+    );
+  const unit = key === "accuracy" ? " percentage points" : " loss";
   return (
-    <section className="empty-state" aria-labelledby="empty-comparison-title">
-      <h2 id="empty-comparison-title">Select two runs to compare</h2>
-      {invalid && <p>This link does not identify two available runs.</p>}
-      <Link to="/">Go to runs</Link>
+    name +
+    " leads by " +
+    difference +
+    unit +
+    (provisional ? " (provisional)" : "")
+  );
+}
+
+function ComparisonTable({ title, pair, results, children }) {
+  return (
+    <section>
+      <h2>{title}</h2>
+      <div
+        className="table-scroll"
+        role="region"
+        aria-label={title}
+        tabIndex={0}
+      >
+        <table aria-label={title}>
+          <thead>
+            <tr>
+              <th scope="col">{results ? "Metric" : "Setting"}</th>
+              {pair.map((run, index) => (
+                <th scope="col" key={run.id}>
+                  {labels[index]}
+                  <small>{run.name}</small>
+                </th>
+              ))}
+              {results && <th scope="col">Observed difference</th>}
+            </tr>
+          </thead>
+          <tbody>{children}</tbody>
+        </table>
+      </div>
     </section>
   );
 }
 
-function LoadComparison({ leftId, rightId }) {
-  const { restorePair } = useOutletContext();
-  const [request, setRequest] = useState({ status: "loading" });
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    listRuns({ signal: controller.signal }).then((runs) => {
-      if (controller.signal.aborted) return;
-      const left = runs.find((run) => run.id === leftId);
-      const right = runs.find((run) => run.id === rightId);
-
-      if (left && right) {
-        restorePair(leftId, rightId);
-        setRequest({ status: "ready", pair: [left, right] });
-      } else {
-        setRequest({ status: "invalid" });
-      }
-    }).catch(() => {
-      if (!controller.signal.aborted) setRequest({ status: "error" });
-    });
-    return () => controller.abort();
-  }, [attempt, leftId, rightId, restorePair]);
-
-  if (request.status === "ready") return <ComparisonDetails pair={request.pair} />;
-  if (request.status === "invalid") return <EmptyComparison invalid />;
-  if (request.status === "error") {
-    return (
-      <section className="empty-state">
-        <p role="alert">Run summaries could not load.</p>
-        <button className="comparison-retry" type="button" onClick={() => {
-          setRequest({ status: "loading" });
-          setAttempt((current) => current + 1);
-        }}>Retry</button>
-      </section>
-    );
-  }
-  return <p role="status">Loading run summaries…</p>;
+function ComparisonResults({ pair }) {
+  const comparison = compareRuns(...pair);
+  return (
+    <>
+      <ComparisonTable title="Results" pair={pair} results>
+        <tr>
+          <th scope="row">Run status</th>
+          {pair.map((run) => (
+            <td key={run.id} className={"status " + run.status}>
+              {run.status}
+              <small>{run.id}</small>
+            </td>
+          ))}
+          <td />
+        </tr>
+        {results.map(([key, label, format]) => (
+          <tr key={key}>
+            <th scope="row">{label}</th>
+            {comparison[key].values.map((value, index) => (
+              <td className="number" key={pair[index].id}>
+                {value == null ? "Unavailable" : format(value)}
+                {value != null && pair[index].status !== "finished" && (
+                  <small>Partial</small>
+                )}
+              </td>
+            ))}
+            <td>{describeResult(key, comparison[key])}</td>
+          </tr>
+        ))}
+      </ComparisonTable>
+      <Suspense
+        fallback={<p role="status">Loading validation accuracy chart…</p>}
+      >
+        <AccuracyChart
+          key={pair.map((run) => run.id).join("/")}
+          pair={pair}
+          labels={labels}
+        />
+      </Suspense>
+      <ComparisonTable title="Training settings" pair={pair}>
+        {comparison.settings.map(({ key, label, values, changed }) => (
+          <tr key={key} className={changed ? "selected" : undefined}>
+            <th scope="row">
+              {label}
+              {changed && <small>Different</small>}
+            </th>
+            {values.map((value, index) => (
+              <td key={pair[index].id}>{value ?? "Unavailable"}</td>
+            ))}
+          </tr>
+        ))}
+      </ComparisonTable>
+    </>
+  );
 }
 
-export default function Comparison() {
+export default function Comparison({ request, retry, selected, setSelected }) {
   const [params] = useSearchParams();
-  const { selectedRunIds } = useOutletContext();
-  const pair = readComparisonPair(params);
+  const ids = readComparisonPair(params);
+  const [left, right] = (ids ?? []).map((id) =>
+    request.runs?.find((run) => run.id === id),
+  );
+  const leftId = left?.id;
+  const rightId = right?.id;
 
-  if (pair === null && selectedRunIds.length === 2) {
-    return <Navigate to={comparisonPath(selectedRunIds)} replace />;
+  useEffect(() => {
+    if (leftId && rightId) setSelected([leftId, rightId]);
+  }, [leftId, rightId, setSelected]);
+
+  if (ids === null && selected.length === 2) {
+    return <Navigate to={comparisonPath(selected)} replace />;
   }
 
   return (
     <>
       <h1>Run comparison</h1>
-      {pair?.length === 2
-        ? <LoadComparison key={pair.join("/")} leftId={pair[0]} rightId={pair[1]} />
-        : <EmptyComparison invalid={pair !== null} />}
+      {left && right ? (
+        <ComparisonResults pair={[left, right]} />
+      ) : ids?.length === 2 && request.status === "loading" ? (
+        <p role="status">Loading run summaries…</p>
+      ) : ids?.length === 2 && request.status === "error" ? (
+        <div className="panel">
+          <p role="alert">Run summaries could not load.</p>
+          <button onClick={retry}>Retry</button>
+        </div>
+      ) : (
+        <div className="panel">
+          <h2>Select two runs to compare</h2>
+          {ids !== null && (
+            <p>This link does not identify two available runs.</p>
+          )}
+          <Link to="/">Go to runs</Link>
+        </div>
+      )}
     </>
   );
 }

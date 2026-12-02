@@ -31,7 +31,7 @@ Start the Vite app in another terminal and open [http://localhost:5173](http://l
 npm run dev --prefix client
 ```
 
-Vite forwards `/api` to `http://127.0.0.1:3001`. Set `COMPAIR_API_ORIGIN` in the Vite terminal if Express runs at a different origin.
+Vite forwards `/api` to the local Express server at `http://127.0.0.1:3001`. Use the default Express port when running both apps together.
 
 ## Build and verify
 
@@ -45,14 +45,8 @@ The build writes to `client/dist/` and can run without Express or the fixture. T
 
 | Directory | Responsibility |
 | --- | --- |
-| `client/` | React and Vite frontend with React Router, TanStack Table, Recharts, and Axios |
+| `client/` | React and Vite frontend with React Router, Recharts, and browser Fetch |
 | `server/` | Express API that reads the JSON fixture and ranks runs |
 | `specs/` | Product requirements and technical specifications |
 
 The API exposes `GET /api/runs` for ranked run summaries and `GET /api/runs/:id/metrics` for per-step metrics. See the [API contract](specs/api.md) and [server README](server/README.md).
-
-## Deploy
-
-Host Express separately over HTTPS and provision an approved copy of the fixture on that host. Set the Vercel Root Directory to `client` and set `COMPAIR_API_ORIGIN` in the Vercel build environment to the Express HTTPS origin, with no path. The Vercel configuration forwards `/api/*` to Express and serves direct links to `/comparison?a=<run-id>&b=<run-id>`.
-
-See [project state](state.md) for release status.
